@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
+import { readdirSync } from 'node:fs';
 const base=process.argv[2] || 'http://localhost:3081';
 const canonical='https://www.aizeten.me';
 const paths=['/','/blog','/services/workflow-automation','/services/web-miniapp-development','/services/ai-application-development','/projects/house-decoration','/projects/language-learning','/projects/scenic-guide'];
+const blogPaths=readdirSync(new URL('../content/blog/',import.meta.url)).filter(file=>file.endsWith('.md')&&!file.startsWith('_')&&file!=='README.md').map(file=>'/blog/'+file.slice(0,-3));
+const pagePaths=[...paths,...blogPaths];
 const results=[];
 const titles=new Set();
-for(const path of paths) {
+for(const path of pagePaths) {
  const response=await fetch(base+path,{redirect:'manual'});
  assert.equal(response.status,200,path);
  const html=await response.text();
@@ -18,11 +21,11 @@ for(const path of paths) {
  for(const [,_href] of html.matchAll(/href="(\/(?:services|projects)\/[^"#?]+)"/g)) assert.ok(paths.includes(_href),'unpublished link '+_href);
  results.push({path,status:response.status,title});
 }
-assert.equal(titles.size,paths.length,'unique titles');
+assert.equal(titles.size,pagePaths.length,'unique titles');
 for(const path of ['/not-a-real-page','/services/unknown','/projects/unknown','/zh']) assert.equal((await fetch(base+path,{redirect:'manual'})).status,404,path);
 const sitemap=await (await fetch(base+'/sitemap.xml')).text();
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-assert.deepEqual(urls.sort(),paths.map(p=>canonical+p).sort());
+assert.deepEqual(urls.sort(),pagePaths.map(p=>canonical+p).sort());
 assert.ok(!sitemap.includes('<lastmod>'),'no fabricated modification dates');
 const robots=await (await fetch(base+'/robots.txt')).text();assert.ok(robots.includes(canonical+'/sitemap.xml'));
 assert.equal((await fetch(base+'/og.png')).status,200);
