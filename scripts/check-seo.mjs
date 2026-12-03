@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 const base=process.argv[2] || 'http://localhost:3081';
 const canonical='https://www.aizeten.me';
-const paths=['/','/services/workflow-automation','/services/web-miniapp-development','/services/ai-application-development','/projects/house-decoration','/projects/language-learning','/projects/scenic-guide'];
+const paths=['/','/blog','/services/workflow-automation','/services/web-miniapp-development','/services/ai-application-development','/projects/house-decoration','/projects/language-learning','/projects/scenic-guide'];
 const results=[];
 const titles=new Set();
 for(const path of paths) {

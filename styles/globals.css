@@ -82,6 +82,17 @@
   @apply mb-0;
 }
 
+.blog-prose {
+  @apply text-zinc-700 dark:text-zinc-300;
+}
+.blog-prose > * + * { @apply mt-5; }
+.blog-prose h2 { @apply mt-10 text-2xl font-semibold text-zinc-900 dark:text-zinc-100; }
+.blog-prose h3 { @apply mt-8 text-xl font-semibold text-zinc-900 dark:text-zinc-100; }
+.blog-prose h4 { @apply mt-6 text-lg font-semibold text-zinc-900 dark:text-zinc-100; }
+.blog-prose p, .blog-prose li { @apply leading-7; }
+.blog-prose ul { @apply list-disc space-y-2 pl-6; }
+.blog-prose pre { @apply overflow-x-auto rounded-xl bg-zinc-100 p-4 text-sm dark:bg-white/5; }
+
 @layer components {
   .ps-page {
     @apply bg-zinc-50 text-zinc-700;

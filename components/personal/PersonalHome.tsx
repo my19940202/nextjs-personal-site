@@ -244,6 +244,10 @@ export default function PersonalHome() {
         </div>
 
         <nav className="flex gap-2 overflow-x-auto pb-2 md:flex-col md:gap-1 md:overflow-visible md:pb-0">
+          <Link href="/blog" className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition ps-nav-item">
+            <span className="w-5 text-center text-xs opacity-70">✎</span>
+            Blog
+          </Link>
           {navItems.map(({ id, label, icon }) => (
             <button
               key={id}
