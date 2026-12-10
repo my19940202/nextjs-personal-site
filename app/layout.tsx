@@ -33,6 +33,7 @@ export default async function RootLayout({
           defer
           src="https://stat.aizeten.me/script.js"
           data-website-id="39d58a6e-a384-46c3-9b62-f65104fdda22"
+          data-domains="aizeten.me,www.aizeten.me"
         ></script>
       </head>
       <body className={cn("min-h-screen bg-background font-sans text-foreground antialiased")}>
