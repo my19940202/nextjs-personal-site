@@ -181,6 +181,15 @@ export const projects2B: Project2B[] = [
 
 export const projects2C: Project2C[] = [
   {
+    id: "voicecard",
+    title: "VoiceCard",
+    description:
+      "把语音和文字整理成清晰的结构化笔记，支持录音、音频转写与分享，让灵感和会议内容更容易回顾。",
+    tags: ["AI", "Web", "语音笔记"],
+    images: "/icons/voicecard.png",
+    links: [{ label: "访问网站", href: "https://www.voicecard.app" }],
+  },
+  {
     id: "huiye",
     title: "绘页",
     description:
